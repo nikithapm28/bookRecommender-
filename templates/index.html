@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Recommender Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <p class="eyebrow">CS 210: Data Management in Data Science</p>
+          <h1>Building a Book Recommender</h1>
+        </div>
+      </header>
+
+      <section class="intro">
+        <h2>Project goal</h2>
+        <p>
+          We build a PostgreSQL-ready data pipeline around the <strong>goodbooks-10k</strong>
+          rating data and compare collaborative filtering, content-based recommendation, and a
+          hybrid model to understand which strategy performs best on real reader behavior.
+        </p>
+      </section>
+
+      <section class="stats">
+        <div class="stat-box">
+          <span class="label">Users</span>
+          <strong id="userCount">{{ dataset.user_count }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="label">Books</span>
+          <strong id="bookCount">{{ dataset.book_count }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="label">Ratings</span>
+          <strong id="ratingCount">{{ dataset.rating_count }}</strong>
+        </div>
+        <div class="stat-box">
+          <span class="label">Avg rating</span>
+          <strong id="avgRating">{{ dataset.avg_rating }}</strong>
+        </div>
+      </section>
+
+      <section class="controls">
+        <label for="userSelect">Choose reader</label>
+        <select id="userSelect">
+          {% for user_id in users %}
+          <option value="{{ user_id }}">User {{ user_id }}</option>
+          {% endfor %}
+        </select>
+        <button id="loadButton">Load recommendations</button>
+      </section>
+
+      <section class="pipeline">
+        <article class="pipeline-step">
+          <h3>1. Data collection</h3>
+          <p>Ratings, metadata, tags, and book attributes are stored as separate, linked sources.</p>
+        </article>
+        <article class="pipeline-step">
+          <h3>2. Relational schema</h3>
+          <p>Books, ratings, and tag tables are normalized around shared identifiers.</p>
+        </article>
+        <article class="pipeline-step">
+          <h3>3. Recommendation pipeline</h3>
+          <p>SQL queries generate the user-item matrix and the content features used by each model.</p>
+        </article>
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <h2>Collaborative filtering</h2>
+          <p class="status" id="collabStatus">Model status</p>
+          <ul id="collaborativeList"></ul>
+        </article>
+        <article class="card">
+          <h2>Content-based</h2>
+          <p class="status" id="contentStatus">Model status</p>
+          <ul id="contentList"></ul>
+        </article>
+        <article class="card">
+          <h2>Hybrid</h2>
+          <p class="status" id="hybridStatus">Model status</p>
+          <ul id="hybridList"></ul>
+        </article>
+      </section>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

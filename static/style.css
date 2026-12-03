@@ -1,0 +1,159 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f7f4ff, #eef7ff);
+  color: #1f2937;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12rem;
+  color: #5b4b83;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.6rem;
+}
+
+.intro {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+.intro h2 {
+  margin-top: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.stat-box {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(58, 63, 120, 0.08);
+  padding: 1rem;
+}
+
+.label {
+  display: block;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.stat-box strong {
+  font-size: 1.8rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  background: white;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(58, 63, 120, 0.08);
+  margin-bottom: 2rem;
+}
+
+select, button {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #dbe0ed;
+  font-size: 1rem;
+}
+
+button {
+  background: #5a67d8;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pipeline-step {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  border-left: 5px solid #5a67d8;
+}
+
+.pipeline-step h3 {
+  margin-top: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(58, 63, 120, 0.08);
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.status {
+  font-size: 0.85rem;
+  color: #4c51bf;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #edf1f7;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+.score {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-weight: 700;
+  color: #4c51bf;
+}

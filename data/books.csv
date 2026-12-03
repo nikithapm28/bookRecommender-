@@ -1,0 +1,13 @@
+book_id,title,author,genre,tags
+1,The Hobbit,J.R.R. Tolkien,Fantasy,"fantasy,adventure,classic"
+2,Atomic Habits,James Clear,Self Help,"productivity,habit,psychology"
+3,The Silent Patient,Alex Michaelides,Thriller,"mystery,psychological,crime"
+4,Educated,Tara Westover,Biography,"memoir,education,inspiration"
+5,Dune,Frank Herbert,Sci-Fi,"science-fiction,epic,adventure"
+6,The Alchemist,Paulo Coelho,Fiction,"philosophy,journey,classic"
+7,Project Hail Mary,Andy Weir,Sci-Fi,"science-fiction,space,adventure"
+8,The Psychology of Money,Morgan Housel,Economics,"finance,behavior,psychology"
+9,Normal People,Sally Rooney,Romance,"relationship,modern-fiction,drama"
+10,The Martian,Andy Weir,Sci-Fi,"science-fiction,space,humor"
+11,The Kite Runner,Khaled Hosseini,Historical Fiction,"family,drama,classic"
+12,Deep Work,Cal Newport,Productivity,"focus,productivity,career"
