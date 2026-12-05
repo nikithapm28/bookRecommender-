@@ -54,6 +54,9 @@ The project is organized to be PostgreSQL-ready while remaining easy to run loca
 
 - `book_recommender/` – application and recommendation logic
 - `data/` – sample book, rating, and tag datasets
+- `data/goodreads_books_clean_part-*.parquet` – cleaned Goodreads metadata catalog split into two Parquet files
+- `reports/goodreads_cleaning_report.md` – row counts and field-by-field cleaning notes
+- `scripts/clean_goodreads.py` – rerunnable source download and cleaning pipeline
 - `templates/` – dashboard UI
 - `static/` – styling and browser logic
 - `tests/` – validation checks
@@ -77,7 +80,15 @@ http://127.0.0.1:5000
 
 ## Dataset and evaluation
 
-The project uses a compact sample dataset inspired by the `goodbooks-10k` structure, which makes it quick to run while preserving the same modeling workflow from the proposal. The app lets the user compare model outputs for a chosen reader and shows whether the reader is in a cold-start or limited-history state.
+The app continues to use the compact `data/books.csv`, `data/ratings.csv`, and `data/tags.csv` sample files. A separate cleaned Goodreads metadata catalog is available for content-based features and ISBN matching; its provenance and full cleaning decisions are documented in `reports/goodreads_cleaning_report.md`. The dataset contains 500,000 Goodreads book records and is sourced from [pfaha/goodreads-books on Hugging Face](https://huggingface.co/datasets/pfaha/goodreads-books).
+
+To rebuild the catalog and report, install the project requirements and run:
+
+```bash
+python3 scripts/clean_goodreads.py
+```
+
+The output is two compressed Parquet files. Read both and concatenate their rows to load the complete catalog. They are separate from the app's current sample inputs so adding the larger catalog does not change existing demo behavior.
 
 ## Notes
 
