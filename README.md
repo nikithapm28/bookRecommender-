@@ -1,6 +1,6 @@
 # Building a Book Recommender
 
-This project is a working implementation of the proposal titled “Building a Book Recommender.” It follows the same core idea: build a relational data pipeline around the `goodbooks-10k` dataset, then compare collaborative filtering, content-based recommendation, and a hybrid approach.
+This project builds a relational data pipeline for book ratings and compares rating-prediction and recommendation methods. It uses the Goodbooks-10k ratings and metadata, a Kaggle Goodreads metadata file, and the cleaned Hugging Face Goodreads catalog. The interface is not part of the current project work; the main deliverables are Python data preparation, SQL/SQLite integration, model evaluation, and documentation.
 
 ## Problem definition
 
@@ -30,22 +30,22 @@ This project covers the three required components from the course brief:
 
 ## Data pipeline design
 
-The pipeline follows the proposal’s database-focused structure:
+The project uses SQLite as a reproducible local SQL database (the evaluation rubric permits SQLite). The schema includes:
 
-- `books` table: metadata such as title, author, and genre
-- `ratings` table: user-book-rating records
-- `tags` table: descriptive tags attached to books
-- SQL queries generate the user-item matrix and feature vectors
-- Recommendation logic runs on top of the normalized relational data model
+- `books` and `users` dimension tables
+- `ratings` interaction table with a 1–5 constraint and unique user/book key
+- `rating_partitions` table with a fixed-seed train/test assignment and reproducible model sample
+- `tags` and `book_tags` tables (the local checkout has tag names but not the book-to-tag mapping file)
+- `external_book_metadata` preserving Kaggle/Hugging Face source rows and verified ISBN matches
+- SQL views and example analysis queries for rating summaries, coverage, and popularity
 
-The project is organized to be PostgreSQL-ready while remaining easy to run locally with SQLite for coursework demos.
+The generated database is local and can be rebuilt from the source files with the provided loader. Raw CSVs and Parquet files are not overwritten.
 
 ## Tech stack
 
 - Python 3.12
 - Flask
 - SQLite (default local database)
-- PostgreSQL-ready pipeline design
 - SQL for data modeling and feature preparation
 - scikit-learn for recommendation logic and similarity scoring
 - Pandas and NumPy for light ETL and data analysis
@@ -55,8 +55,19 @@ The project is organized to be PostgreSQL-ready while remaining easy to run loca
 - `book_recommender/` – application and recommendation logic
 - `data/` – sample book, rating, and tag datasets
 - `data/goodreads_books_clean_part-*.parquet` – cleaned Goodreads metadata catalog split into two Parquet files
-- `reports/goodreads_cleaning_report.md` – row counts and field-by-field cleaning notes
-- `scripts/clean_goodreads.py` – rerunnable source download and cleaning pipeline
+- `data/processed/` – cleaned Goodbooks and Kaggle metadata CSVs
+- `sql/schema.sql` and `sql/analysis_queries.sql` – relational schema, views, indexes, and example queries
+- `scripts/clean_datasets.py` – reproducible cleaning for Goodbooks and Kaggle CSVs
+- `scripts/load_database.py` – load the cleaned sources and ratings into SQLite
+- `scripts/exploratory_analysis.py` – run SQL-based EDA and create three report figures
+- `scripts/train_models.py` – train Linear Regression and Random Forest, compare against a mean baseline, and measure top-10 recommendations
+- `reports/goodreads_cleaning_report.md` – Hugging Face row counts and cleaning notes
+- `reports/data_cleaning_report.md` – missing-value, validation, and transformation report
+- `reports/exploratory_analysis.md` – summary statistics, insights, and EDA figures
+- `reports/model_evaluation.md` – generated metrics and figures after training
+- `reports/project_progress_report.md` – current progress, methods, risks, and remaining work
+- `reports/final_report_draft.md` – editable final-report draft to fact-check and rewrite as a team
+- `scripts/clean_goodreads.py` – rerunnable Hugging Face metadata cleaning pipeline
 - `templates/` – dashboard UI
 - `static/` – styling and browser logic
 - `tests/` – validation checks
@@ -64,31 +75,43 @@ The project is organized to be PostgreSQL-ready while remaining easy to run loca
 
 ## Local setup
 
+Use Python 3.10 or newer. From this folder, create and activate a virtual environment, then install dependencies:
+
 ```bash
-cd /Users/nikithapm/Downloads/bookRecommendation
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python3 run.py
+python3 -m pip install -r requirements.txt
 ```
 
-Then open:
+The current deliverable is the Python and SQLite analysis pipeline. The existing Flask interface is not part of this project run and will be addressed separately.
 
-```text
-http://127.0.0.1:5000
-```
+## Data preparation and evaluation
 
-## Dataset and evaluation
+The primary prediction target is the user’s 1–5 `rating` in `data/ratings.csv`; user ID and book ID identify each observation. Book-level `average_rating` is an aggregate and is excluded from model predictors to avoid target leakage. The models use training-only user/book rating summaries and book metadata; missing numeric/categorical model inputs are imputed inside the scikit-learn training pipelines.
 
-The app continues to use the compact `data/books.csv`, `data/ratings.csv`, and `data/tags.csv` sample files. A separate cleaned Goodreads metadata catalog is available for content-based features and ISBN matching; its provenance and full cleaning decisions are documented in `reports/goodreads_cleaning_report.md`. The dataset contains 500,000 Goodreads book records and is sourced from [pfaha/goodreads-books on Hugging Face](https://huggingface.co/datasets/pfaha/goodreads-books).
-
-To rebuild the catalog and report, install the project requirements and run:
+From the project folder, install dependencies and build the cleaned files, relational database, and model results:
 
 ```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/clean_datasets.py
 python3 scripts/clean_goodreads.py
+python3 scripts/load_database.py --rebuild
+python3 scripts/exploratory_analysis.py
+python3 scripts/train_models.py
 ```
 
-The output is two compressed Parquet files. Read both and concatenate their rows to load the complete catalog. They are separate from the app's current sample inputs so adding the larger catalog does not change existing demo behavior.
+The cleaner writes outputs under `data/processed/` and records all transformations in `reports/data_cleaning_report.md`. The SQL database is saved as `data/recommender.sqlite` and is ignored by Git; rerun the loader to recreate it. The model evaluation report and figures are generated in `reports/`.
+
+The ratings data has 5,976,479 user-book observations, 53,424 users, and 10,000 books. The Kaggle source contains 11,127 metadata rows; the cleaned Hugging Face catalog contains 499,840 rows. The current local checkout includes Goodbooks `tags.csv` but not the related `book_tags.csv` or `to_read.csv`; the project records those gaps and does not invent associations.
+
+
+## Course submission items for the team
+
+- Review and rewrite the final report draft in your own words, check all results, and cite sources and tools as required by the course guidelines.
+- Record the required 5–8 minute group video with both members explaining the question, sources, database, methods, results, limitations, and each person's contribution.
+- Confirm the contribution statement with both teammates before submitting.
+- The original proposal described PostgreSQL and five recommendation approaches. This implementation uses SQLite (allowed by the rubric), the requested Linear Regression and Random Forest rating models, and mean-rating and popularity baselines. Explain this scope change in the final report.
+- The local checkout does not include `book_tags.csv` or `to_read.csv`; the upstream Goodbooks repository lists these files, so they can be added if time allows.
 
 ## Notes
 

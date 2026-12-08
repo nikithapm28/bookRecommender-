@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-08T18:14:02",
+  "target": "rating (individual user-book star rating, 1-5)",
+  "split": {
+    "rule": "deterministic hash split by user-book, approximately 80% train / 20% test",
+    "seed": 210
+  },
+  "model_sample": "3% deterministic sample of interactions from the full split; aggregate features use all training ratings",
+  "features": [
+    "user_mean_train",
+    "user_count_train",
+    "book_mean_train",
+    "book_count_train",
+    "publication_year",
+    "books_count",
+    "kaggle_page_count",
+    "description_chars",
+    "genre_count",
+    "has_kaggle_metadata",
+    "has_huggingface_metadata",
+    "authors",
+    "language_code",
+    "hf_language_code"
+  ],
+  "excluded_leaky_features": [
+    "average_rating",
+    "ratings_count",
+    "work_ratings_count",
+    "ratings_1 through ratings_5"
+  ],
+  "train_rows": 143895,
+  "test_rows": 35644,
+  "baseline_global_mean": {
+    "prediction": 3.91986,
+    "rmse": 0.995,
+    "mae": 0.7774,
+    "r2": -0.0
+  },
+  "rating_metrics": {
+    "Linear Regression": {
+      "rmse": 0.8615,
+      "mae": 0.6736,
+      "r2": 0.2503
+    },
+    "Random Forest": {
+      "rmse": 0.863,
+      "mae": 0.6744,
+      "r2": 0.2477
+    }
+  },
+  "top_10": {
+    "Popularity baseline": {
+      "precision_at_10": 0.075,
+      "recall_at_10": 0.04944,
+      "ndcg_at_10": 0.09058,
+      "average_training_popularity": 13523.596,
+      "catalog_coverage": 0.003,
+      "users_evaluated": 100,
+      "by_history_group": {
+        "100 or more": {
+          "users": 39,
+          "ndcg_at_10": 0.13592,
+          "recall_at_10": 0.06658
+        },
+        "20-99": {
+          "users": 61,
+          "ndcg_at_10": 0.06158,
+          "recall_at_10": 0.03849
+        }
+      }
+    },
+    "Linear Regression": {
+      "precision_at_10": 0.001,
+      "recall_at_10": 0.00053,
+      "ndcg_at_10": 0.0022,
+      "average_training_popularity": 282.13,
+      "catalog_coverage": 0.0011,
+      "users_evaluated": 100,
+      "by_history_group": {
+        "100 or more": {
+          "users": 39,
+          "ndcg_at_10": 0.0,
+          "recall_at_10": 0.0
+        },
+        "20-99": {
+          "users": 61,
+          "ndcg_at_10": 0.00361,
+          "recall_at_10": 0.00086
+        }
+      }
+    },
+    "Random Forest": {
+      "precision_at_10": 0.007,
+      "recall_at_10": 0.00375,
+      "ndcg_at_10": 0.01415,
+      "average_training_popularity": 1222.174,
+      "catalog_coverage": 0.0174,
+      "users_evaluated": 100,
+      "by_history_group": {
+        "100 or more": {
+          "users": 39,
+          "ndcg_at_10": 0.025,
+          "recall_at_10": 0.00662
+        },
+        "20-99": {
+          "users": 61,
+          "ndcg_at_10": 0.00722,
+          "recall_at_10": 0.00192
+        }
+      }
+    },
+    "evaluation_sample": {
+      "eligible_users": 53338,
+      "users_evaluated": 100,
+      "k": 10
+    }
+  },
+  "paired_tests": {
+    "Linear Regression": {
+      "test": "Wilcoxon signed-rank on per-reader NDCG@10",
+      "users": 100,
+      "p_value": 4.552057533206961e-10,
+      "holm_adjusted_p_value": 9.104115066413922e-10
+    },
+    "Random Forest": {
+      "test": "Wilcoxon signed-rank on per-reader NDCG@10",
+      "users": 100,
+      "p_value": 1.338619938303412e-08,
+      "holm_adjusted_p_value": 1.338619938303412e-08
+    }
+  },
+  "ranking_users_requested": 100
+}

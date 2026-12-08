@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+<rect width="100%" height="100%" fill="white"/>
+<text x="410.0" y="34" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold">Goodbooks rating distribution</text>
+<text x="200" y="85" text-anchor="end" font-family="Arial" font-size="14">1 star</text>
+<rect x="210" y="65" width="28.0" height="25" rx="3" fill="#3B73B9"/>
+<text x="246.0" y="83" font-family="Arial" font-size="13">124,195</text>
+<text x="200" y="130" text-anchor="end" font-family="Arial" font-size="14">2 star</text>
+<rect x="210" y="110" width="80.9" height="25" rx="3" fill="#3B73B9"/>
+<text x="298.9" y="128" font-family="Arial" font-size="13">359,257</text>
+<text x="200" y="175" text-anchor="end" font-family="Arial" font-size="14">3 star</text>
+<rect x="210" y="155" width="308.8" height="25" rx="3" fill="#3B73B9"/>
+<text x="526.8" y="173" font-family="Arial" font-size="13">1,370,916</text>
+<text x="200" y="220" text-anchor="end" font-family="Arial" font-size="14">4 star</text>
+<rect x="210" y="200" width="481.8" height="25" rx="3" fill="#3B73B9"/>
+<text x="699.8" y="218" font-family="Arial" font-size="13">2,139,018</text>
+<text x="200" y="265" text-anchor="end" font-family="Arial" font-size="14">5 star</text>
+<rect x="210" y="245" width="446.7" height="25" rx="3" fill="#3B73B9"/>
+<text x="664.7" y="263" font-family="Arial" font-size="13">1,983,093</text>
+</svg>

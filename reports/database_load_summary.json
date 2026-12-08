@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-08T18:06:04",
+  "database": "/Users/nikithapm/Downloads/bookRecommendation/data/recommender.sqlite",
+  "split_seed": 210,
+  "rating_model_sample_percent": 3,
+  "books_loaded": 10000,
+  "users_loaded": 53424,
+  "tags_loaded": 34252,
+  "ratings": {
+    "input_rating_rows": 5976479,
+    "train_rows": 4781690,
+    "model_sample_rows": 179539,
+    "test_rows": 1194789,
+    "duplicate_rating_rows": 0
+  },
+  "kaggle_metadata": {
+    "rows": 11127,
+    "matched": 1628
+  },
+  "huggingface_metadata": {
+    "rows": 499840,
+    "matched": 453
+  },
+  "book_tag_links_loaded": 0,
+  "to_read_rows_loaded": 0
+}

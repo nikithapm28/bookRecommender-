@@ -5,3 +5,4 @@ scikit-learn==1.5.2
 psycopg2-binary==2.9.10
 pytest==8.3.3
 requests>=2.31,<3
+pyarrow>=16,<24
