@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:14:02",
+  "generated_at": "2026-12-08T18:31:33",
   "target": "rating (individual user-book star rating, 1-5)",
   "split": {
     "rule": "deterministic hash split by user-book, approximately 80% train / 20% test",
