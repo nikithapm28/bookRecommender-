@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+import joblib
 from scipy.stats import wilcoxon
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
@@ -356,6 +357,11 @@ def main():
         model.fit(train_X, y_train)
         predictions = model.predict(test_X)
         results["rating_metrics"][name] = rating_prediction_metrics(y_test, predictions)
+
+    model_artifact = ROOT / "models" / "rating_models.joblib"
+    model_artifact.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(models, model_artifact, compress=3)
+    results["model_artifact"] = "models/rating_models.joblib"
 
     print("Scoring full book catalogs for top-10 evaluation...", flush=True)
     user_stats, book_stats, catalog = get_training_aggregates(conn)

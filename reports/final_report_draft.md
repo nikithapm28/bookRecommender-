@@ -62,6 +62,10 @@ The `integrated_book_features` view joins Goodbooks rows to external metadata th
 
 The Python loader in `scripts/load_database.py` imports cleaned sources, builds user records from ratings, creates a deterministic partition assignment, stores a small deterministic sample flag for model runtime, and records the ISBN match outcomes. It checks source rating validity and duplicate interactions while loading. The database is rebuilt locally at `data/recommender.sqlite`, which is ignored by Git because it is large; the included script recreates it. The model script reads features from SQL, trains models in Python, and writes evaluation metrics back into the `model_evaluations` table. This makes SQL part of the analysis workflow, rather than using CSV files in Pandas alone.
 
+### 4.1 Reader dashboard
+
+The Flask dashboard follows the pattern of a compact data application: a reader ID control, summary cards, recommendation lists, and an evaluation table. It connects to the same SQLite database and trained model files used by the analysis scripts. For the selected reader, it removes books already rated and shows the top ten books from the popularity baseline, Linear Regression, and Random Forest. The page also displays the overall held-out evaluation results so users can see that the regression models predict star ratings better than the mean while the popularity baseline ranks the current test sample better. The dashboard reports predicted ratings as estimates and labels the popularity score separately.
+
 The tag dictionary currently contains 34,252 tag names, but the available project folder does not contain `book_tags.csv`, which maps those tag names to books. The `book_tags` table is prepared but has no associations. The `to_read` table is similarly ready, but no `to_read.csv` was available in the project folder. We did not generate fictional links. If the team obtains those source files, the loader can be expanded to populate these tables.
 
 ## 5. Methods and evaluation design

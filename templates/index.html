@@ -1,92 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Book Recommender Dashboard</title>
-    <link rel="stylesheet" href="/static/style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17372f" />
+    <title>BookRecommender | Reader dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
   </head>
   <body>
-    <div class="container">
-      <header class="header">
-        <div>
-          <p class="eyebrow">CS 210: Data Management in Data Science</p>
-          <h1>Building a Book Recommender</h1>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="BookRecommender home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span>Book<span class="brand-light">Recommender</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="course-label">CS 210 · Data Management in Data Science</span>
+          <span class="live-pill"><i></i> Local project</span>
         </div>
       </header>
 
-      <section class="intro">
-        <h2>Project goal</h2>
-        <p>
-          We build a PostgreSQL-ready data pipeline around the <strong>goodbooks-10k</strong>
-          rating data and compare collaborative filtering, content-based recommendation, and a
-          hybrid model to understand which strategy performs best on real reader behavior.
-        </p>
-      </section>
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">A better next read</p>
+            <h1>Find your next<br /><em>favorite book.</em></h1>
+            <p class="hero-description">Compare reader-based predictions with a simple popularity pick, using real rating history from Goodbooks-10k.</p>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span class="stamp-stars">✳</span>
+            <span>READ<br />CURIOUSLY</span>
+          </div>
+        </section>
 
-      <section class="stats">
-        <div class="stat-box">
-          <span class="label">Users</span>
-          <strong id="userCount">{{ dataset.user_count }}</strong>
-        </div>
-        <div class="stat-box">
-          <span class="label">Books</span>
-          <strong id="bookCount">{{ dataset.book_count }}</strong>
-        </div>
-        <div class="stat-box">
-          <span class="label">Ratings</span>
-          <strong id="ratingCount">{{ dataset.rating_count }}</strong>
-        </div>
-        <div class="stat-box">
-          <span class="label">Avg rating</span>
-          <strong id="avgRating">{{ dataset.avg_rating }}</strong>
-        </div>
-      </section>
+        <section class="stats-grid" aria-label="Dataset overview">
+          <article class="stat-card stat-green">
+            <span class="stat-label">Readers</span>
+            <strong id="reader-total">{{ '{:,}'.format(summary.users) if summary else '—' }}</strong>
+            <span class="stat-note">in the ratings data</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Books</span>
+            <strong id="book-total">{{ '{:,}'.format(summary.books) if summary else '—' }}</strong>
+            <span class="stat-note">in the core catalog</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Ratings</span>
+            <strong id="rating-total">{{ '{:,}'.format(summary.ratings) if summary else '—' }}</strong>
+            <span class="stat-note">user-book ratings</span>
+          </article>
+          <article class="stat-card stat-rating">
+            <span class="stat-label">Average rating</span>
+            <strong id="rating-average">{{ summary.average_rating if summary else '—' }}<small>/ 5</small></strong>
+            <span class="stat-note">across all readers</span>
+          </article>
+        </section>
 
-      <section class="controls">
-        <label for="userSelect">Choose reader</label>
-        <select id="userSelect">
-          {% for user_id in users %}
-          <option value="{{ user_id }}">User {{ user_id }}</option>
-          {% endfor %}
-        </select>
-        <button id="loadButton">Load recommendations</button>
-      </section>
+        <section class="workspace-grid">
+          <div class="main-column">
+            <section class="panel recommendations-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Personalized view</p>
+                  <h2>Books to explore</h2>
+                </div>
+                <form id="reader-form" class="reader-control">
+                  <label for="reader-id">Reader ID</label>
+                  <input id="reader-id" name="reader_id" type="number" min="1" max="53424" value="1" required />
+                  <button type="submit" class="button-primary">Show picks <span aria-hidden="true">→</span></button>
+                </form>
+              </div>
 
-      <section class="pipeline">
-        <article class="pipeline-step">
-          <h3>1. Data collection</h3>
-          <p>Ratings, metadata, tags, and book attributes are stored as separate, linked sources.</p>
-        </article>
-        <article class="pipeline-step">
-          <h3>2. Relational schema</h3>
-          <p>Books, ratings, and tag tables are normalized around shared identifiers.</p>
-        </article>
-        <article class="pipeline-step">
-          <h3>3. Recommendation pipeline</h3>
-          <p>SQL queries generate the user-item matrix and the content features used by each model.</p>
-        </article>
-      </section>
+              <div class="reader-summary" id="reader-summary" aria-live="polite">
+                <span class="reader-avatar" id="reader-avatar">01</span>
+                <span><strong id="reader-title">Reader 1</strong><small id="reader-subtitle">Loading reading history…</small></span>
+                <span class="reader-average"><strong id="reader-average">—</strong><small>avg. stars</small></span>
+              </div>
 
-      <section class="cards">
-        <article class="card">
-          <h2>Collaborative filtering</h2>
-          <p class="status" id="collabStatus">Model status</p>
-          <ul id="collaborativeList"></ul>
-        </article>
-        <article class="card">
-          <h2>Content-based</h2>
-          <p class="status" id="contentStatus">Model status</p>
-          <ul id="contentList"></ul>
-        </article>
-        <article class="card">
-          <h2>Hybrid</h2>
-          <p class="status" id="hybridStatus">Model status</p>
-          <ul id="hybridList"></ul>
-        </article>
-      </section>
+              <div class="recommendation-tabs" role="tablist" aria-label="Recommendation method">
+                <button class="method-tab is-active" type="button" role="tab" aria-selected="true" data-method="Popularity baseline">Popular</button>
+                <button class="method-tab" type="button" role="tab" aria-selected="false" data-method="Linear Regression">Linear Regression</button>
+                <button class="method-tab" type="button" role="tab" aria-selected="false" data-method="Random Forest">Random Forest</button>
+              </div>
+
+              <div class="list-header" aria-hidden="true"><span>Rank & title</span><span>Score</span></div>
+              <ol id="recommendation-list" class="book-list" aria-live="polite"></ol>
+              <p class="fine-print" id="recommendation-note">Popularity baseline sorts unseen books by their training rating count. Predicted ratings are estimates, not guarantees.</p>
+              <div id="dashboard-message" class="message" role="status" hidden></div>
+            </section>
+
+            <section class="panel evaluation-panel">
+              <div class="panel-heading panel-heading-tight">
+                <div>
+                  <p class="eyebrow">Held-out evaluation</p>
+                  <h2>How the models compare</h2>
+                </div>
+                <span id="evaluation-size" class="sample-chip">Loading sample…</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Method</th><th>RMSE ↓</th><th>MAE ↓</th><th>NDCG@10 ↑</th><th>Coverage</th></tr>
+                  </thead>
+                  <tbody id="model-table-body">
+                    <tr><td colspan="5" class="table-loading">Loading model evaluation…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="fine-print">Rating error uses a fixed sampled test set; ranking metrics average results over selected readers. Lower RMSE and MAE are better. Higher NDCG@10 and coverage are better.</p>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="panel insight-panel">
+              <p class="eyebrow">Project finding</p>
+              <h2>Good predictions.<br /><em>Different rankings.</em></h2>
+              <p>Both regressors predict star ratings better than guessing the overall mean. The popularity baseline still ranks books readers liked more effectively in the current test.</p>
+              <div class="finding-number"><span>Best NDCG@10</span><strong id="best-ndcg">—</strong><small id="best-ndcg-method">Loading…</small></div>
+            </section>
+
+            <section class="panel model-snapshot">
+              <div>
+                <p class="eyebrow">Rating prediction</p>
+                <h2>Model scores</h2>
+              </div>
+              <div id="rating-model-bars" class="metric-bars">
+                <p class="table-loading">Loading model scores…</p>
+              </div>
+              <div class="bar-legend"><span><i></i> RMSE · lower is better</span></div>
+            </section>
+
+            <section class="workflow-card">
+              <p class="eyebrow">Behind the picks</p>
+              <ol class="workflow-list">
+                <li><span>01</span><div><strong>Clean & connect</strong><small>CSV and Parquet metadata joined with validated ISBNs.</small></div></li>
+                <li><span>02</span><div><strong>Store in SQL</strong><small>Ratings and book data live in a relational SQLite database.</small></div></li>
+                <li><span>03</span><div><strong>Predict & compare</strong><small>Linear Regression and Random Forest scored on held-out data.</small></div></li>
+              </ol>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>BookRecommender · CS 210 Project</span>
+        <span>Suggestions use the local project dataset and saved evaluation models.</span>
+      </footer>
     </div>
-
-    <script src="/static/script.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
   </body>
 </html>

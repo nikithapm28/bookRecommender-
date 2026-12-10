@@ -1,5 +1,6 @@
 import sqlite3
 
+from book_recommender.app import create_app
 from book_recommender.recommenders import get_recommendation_summary
 
 
@@ -30,3 +31,18 @@ def test_recommendation_summary_for_user(tmp_path):
     assert isinstance(result["content_based"], list)
     assert isinstance(result["hybrid"], list)
     assert all(len(items) <= 5 for items in result.values() if isinstance(items, list))
+
+
+def test_dashboard_routes_without_project_data(tmp_path):
+    app = create_app(
+        db_path=tmp_path / "missing.sqlite",
+        model_path=tmp_path / "missing.joblib",
+        results_path=tmp_path / "missing.json",
+    )
+    client = app.test_client()
+
+    assert client.get("/").status_code == 200
+    health = client.get("/health").get_json()
+    assert health == {"status": "ok", "database": False, "models": False}
+    invalid_reader = client.get("/api/dashboard?user_id=0")
+    assert invalid_reader.status_code == 400

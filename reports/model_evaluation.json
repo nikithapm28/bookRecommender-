@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:31:33",
+  "generated_at": "2026-12-09T20:49:55",
   "target": "rating (individual user-book star rating, 1-5)",
   "split": {
     "rule": "deterministic hash split by user-book, approximately 80% train / 20% test",
@@ -48,6 +48,7 @@
       "r2": 0.2477
     }
   },
+  "model_artifact": "models/rating_models.joblib",
   "top_10": {
     "Popularity baseline": {
       "precision_at_10": 0.075,

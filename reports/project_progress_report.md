@@ -1,6 +1,6 @@
 # BookRecommender: Project Progress Update
 
-**Updated:** December 8, 2026 · **Final deadline:** December 10, 2026
+**Updated:** December 9, 2026 · **Final deadline:** December 10, 2026
 
 > This is a working draft. The course guidelines say generated text should not be submitted directly. Check the numbers and sources, then rewrite the report in the team's own words and cite tools and sources.
 
@@ -26,7 +26,7 @@ On 143,895 sampled training ratings and 35,644 sampled test ratings, Linear Regr
 
 ## 6. Progress against the plan
 
-Python cleaning scripts, a reproducible SQLite loader, related SQL tables/views/queries, deterministic train/test assignments, model code, and generated EDA and evaluation reports are in place. The pipeline contains 5,976,479 ratings and preserves unmatched external metadata for review; FK checks and rating counts were checked after loading. Compared with the proposal, the database is SQLite rather than PostgreSQL and the five proposed recommendation strategies were narrowed to the requested regressors and two baselines; this is explained as a scope change, not as completion of the original five-model plan. The report, code, database setup instructions, and evaluation can be rerun, but the team still needs to review results, write its final report in its own words, and prepare the group video and contribution statement.
+Python cleaning scripts, a reproducible SQLite loader, related SQL tables/views/queries, deterministic train/test assignments, model code, and generated EDA and evaluation reports are in place. The Flask dashboard now connects to the main SQLite database and saved Linear Regression and Random Forest models, so readers can compare popularity and predicted-rating suggestions. The pipeline contains 5,976,479 ratings and preserves unmatched external metadata for review; foreign-key checks and rating counts were checked after loading. Compared with the proposal, the database is SQLite rather than PostgreSQL and the five proposed recommendation strategies were narrowed to the requested regressors and two baselines; this is explained as a scope change, not as completion of the original five-model plan. The team still needs to review results, rewrite the final report in its own words, confirm contribution details, and record the group video.
 
 ## 7. Challenges and risks
 
@@ -34,4 +34,4 @@ ISBN coverage is limited, so most outside catalog records cannot be joined to th
 
 ## 8. Remaining plan through the deadline
 
-**December 8:** Nikitha checks the SQLite schema/queries and model-evaluation outputs; Nithilla checks data-cleaning counts, missing-value handling, and metadata joins. Both teammates review the EDA and identify any incorrect claims. **December 9:** both members rewrite and fact-check the final report, document individual contributions and scope changes, and record the 5–8 minute video required for a two-person group. **December 10:** run the reproducibility steps on the available machine, review citations and submission files, and submit the report, code, source access notes, and database setup instructions. The current local database is ignored by Git because it is large; the provided loader recreates it from the included data files.
+**December 9:** Nikitha checks the SQLite schema/queries and model outputs; Nithilla checks the cleaning counts, missing-value handling, and ISBN joins. Both members review the dashboard and figures, rewrite and fact-check the report, confirm their contributions, and record the required 5–8 minute video. **December 10:** rerun the documented setup, review citations and submission files, and submit the report, code, source access notes, and database setup instructions. The local database and trained model artifact are ignored by Git because they are generated files; the included scripts recreate them.
