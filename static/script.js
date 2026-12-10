@@ -82,7 +82,7 @@ function renderEvaluation() {
   ];
   for (const [name, rating, ranking] of rows) {
     const row = document.createElement('tr');
-    const values = [name, number(rating?.rmse), number(rating?.mae), number(ranking?.ndcg_at_10, 4), number(ranking?.catalog_coverage, 4)];
+    const values = [name, number(rating?.rmse, 3), number(rating?.mae, 3), number(ranking?.ndcg_at_10, 4), number(ranking?.catalog_coverage, 4)];
     for (const value of values) {
       const cell = document.createElement('td');
       cell.textContent = value;
